@@ -4,7 +4,10 @@
 #include <iostream>
 
 Application::Application(int width, int height, const char *title)
-	: m_window(nullptr), m_screen_width(width), m_screen_height(height), m_title(title) {}
+	: m_screen_width(width),
+	  m_screen_height(height),
+	  m_title(title),
+	  m_camera{(float)width, (float)height, 45, 0.01, 100, glm::vec3(0.0, 0.0, 3.0)} {}
 
 Application::~Application()
 {
@@ -46,6 +49,7 @@ bool Application::init()
 	glfwSetFramebufferSizeCallback(m_window, FramebufferSizeCallback);
 	glfwSetKeyCallback(m_window, KeyCallback);
 	glfwSetCursorPosCallback(m_window, CursorPosCallback);
+	glfwSetMouseButtonCallback(m_window, MouseButtonCallback);
 	glfwSetScrollCallback(m_window, ScrollCallback);
 
 	// glad: load all OpenGl function pointers
@@ -54,7 +58,6 @@ bool Application::init()
 		std::cerr << "Failed to initialize GLAD" << std::endl;
 		return false;
 	}
-
 	// Call user-defined startup logic
 	onStart();
 	return true;
@@ -63,7 +66,7 @@ bool Application::init()
 // game loop
 void Application::run()
 {
-	float lastFrame = 0.0f;
+	float lastFrame = static_cast<float>(glfwGetTime());
 
 	// Main loop
 	while (!glfwWindowShouldClose(m_window))
@@ -83,6 +86,8 @@ void Application::tickOneFrame(float deltaTime)
 	processKeyInput();
 	// logic update
 	tickUpdate(deltaTime);
+	// reset input state
+	m_input.tickClear();
 	// render
 	tickRender();
 
@@ -133,6 +138,19 @@ void Application::CursorPosCallback(GLFWwindow *window, double xposIn, double yp
 	if (app)
 	{
 		app->onCursorPos(xpos, ypos);
+	}
+}
+
+// mouse button callback
+void Application::MouseButtonCallback(GLFWwindow *window, int button, int action, int mods)
+{
+	double xposIn, yposIn;
+	glfwGetCursorPos(window, &xposIn, &yposIn);
+	// Retrieve the user pointer
+	Application *app = static_cast<Application *>(glfwGetWindowUserPointer(window));
+	if (app)
+	{
+		app->onMouseButton(button, action, mods, static_cast<float>(xposIn), static_cast<float>(yposIn));
 	}
 }
 

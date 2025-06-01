@@ -46,12 +46,11 @@ set_target_properties(assimp PROPERTIES FOLDER ${external_folder}/assimp)
 set_target_properties(zlibstatic PROPERTIES FOLDER ${external_folder}/assimp)
 
 # ---- util library----
-add_library(learnopengl src/learnopengl/application.cpp include/learnopengl/application.h)
+add_library(learnopengl src/learnopengl/application.cpp src/learnopengl/texture.cpp include/learnopengl/application.h)
 set(UTIL_LIB learnopengl)
 
 # configuratoin for filesystem
 configure_file(configuration/root_directory.h.in configuration/root_directory.h)
-
 target_include_directories(${UTIL_LIB} INTERFACE ${CMAKE_BINARY_DIR}/configuration)
 
 target_include_directories(${UTIL_LIB}
