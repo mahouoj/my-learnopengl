@@ -10,7 +10,7 @@ if(PROJECT_SOURCE_DIR STREQUAL PROJECT_BINARY_DIR)
   )
 endif()
 
-# Variable for the Libs to add to the Linkers
+# variable for the libs to add to the linkers
 if (WIN32)
 	set(EXTERNAL_LIBS opengl32 glfw glad assimp)
 elseif (UNIX)
@@ -46,7 +46,13 @@ set_target_properties(assimp PROPERTIES FOLDER ${external_folder}/assimp)
 set_target_properties(zlibstatic PROPERTIES FOLDER ${external_folder}/assimp)
 
 # ---- util library----
-add_library(learnopengl src/learnopengl/application.cpp src/learnopengl/texture.cpp include/learnopengl/application.h)
+add_library(learnopengl
+  src/learnopengl/application.cpp
+  src/learnopengl/texture.cpp
+  include/learnopengl/application.h
+  include/learnopengl/camera.h
+  include/learnopengl/transform.h
+)
 set(UTIL_LIB learnopengl)
 
 # configuratoin for filesystem
