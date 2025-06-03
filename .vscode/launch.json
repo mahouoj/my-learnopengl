@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug 01_box",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/src/01_box/Debug/01_box.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/src/01_box",
+            "console": "externalTerminal",
+            "preLaunchTask": "build 01_box"
+        },
+        {
+            "name": "Debug 02_shadow",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/src/02_shadow/Debug/02_shadow.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/src/02_shadow",
+            "console": "externalTerminal",
+            "preLaunchTask": "build 02_shadow"
+        }
+    ]
+}

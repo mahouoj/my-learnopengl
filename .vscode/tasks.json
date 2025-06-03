@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build 01_box",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "build",
+                "--target",
+                "01_box"
+            ],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "build 02_shadow",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "build",
+                "--target",
+                "02_shadow"
+            ],
+            "group": "build",
+            "problemMatcher": []
+        }
+    ]
+}
