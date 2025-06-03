@@ -12,7 +12,9 @@
 class Application
 {
 public:
-	Application(int width, int height, const char *title);
+	Application(
+		int width, int height, const char *title,
+		const glm::vec3 &camera_pos = glm::vec3(0.0f, 0.0f, -3.0f));
 	virtual ~Application();
 
 	// init window and OpenGL

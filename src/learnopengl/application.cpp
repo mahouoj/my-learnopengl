@@ -3,11 +3,11 @@
 
 #include <iostream>
 
-Application::Application(int width, int height, const char *title)
+Application::Application(int width, int height, const char *title, const glm::vec3 &camera_pos)
 	: m_screen_width(width),
 	  m_screen_height(height),
 	  m_title(title),
-	  m_camera{(float)width, (float)height, 45, 0.01, 100, glm::vec3(0.0, 0.0, 3.0)} {}
+	  m_camera{(float)width, (float)height, 45, 0.01, 100, camera_pos} {}
 
 Application::~Application()
 {
