@@ -35,21 +35,32 @@ public:
     // get axis
     glm::vec3 getRight() const
     {
-        return glm::vec3(m_mat[0]);
+        return glm::normalize(glm::vec3(m_mat[0]));
     }
     glm::vec3 getUp() const
     {
-        return glm::vec3(m_mat[1]);
+        return glm::normalize(glm::vec3(m_mat[1]));
     }
     glm::vec3 getForward() const
     {
-        return glm::vec3(m_mat[2]);
+        return glm::normalize(glm::vec3(m_mat[2]));
     }
 
     // setters
     void setPosition(const glm::vec3 &position)
     {
         m_position = position;
+        updateMatrix();
+    }
+    void setRotation(const glm::quat &rotation)
+    {
+        m_rotation = rotation;
+        updateMatrix();
+    }
+    void setPositionRotation(const glm::vec3 &position, const glm::quat &rotation)
+    {
+        m_position = position;
+        m_rotation = rotation;
         updateMatrix();
     }
     bool lookAt(const glm::vec3 &center, const glm::vec3 up)
@@ -67,7 +78,7 @@ public:
         to_center = to_center / to_center_length;
         if (glm::abs(glm::dot(to_center, up)) > 1.0f - 1e-4f)
         {
-            // // direction == up
+            // direction == up
             // TODO: alternative up
             return false;
         }
